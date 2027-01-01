@@ -3,8 +3,8 @@ let btnPaper = document.querySelector("#playPaper");
 let btnScissors = document.querySelector("#playScissors");
 
 // Global Variable Scope for Scores
-let humanScore = 0;
-let computerScore = 0;
+let hScore = 0;
+let cScore = 0;
 
 btnRock.addEventListener('click', () => playRound("rock", getComputerChoice()));
 btnPaper.addEventListener('click', () => playRound("paper", getComputerChoice()));
@@ -25,27 +25,34 @@ function getComputerChoice() {
 
 // Single Round
 function playRound(humanChoice, computerChoice) {
+    const humanScore = document.querySelector("#humanScore");
+    const compScore = document.querySelector("#compScore");
+
     if (humanChoice === computerChoice) {
-        return console.log("Both " + humanChoice + ", Tie!");
+        alert("Both " + humanChoice + ", Tie!");
     } else if (humanChoice == "rock" && computerChoice == "paper") {
-        computerScore++;
-        return console.log("You lose! Paper beats Rock");
+        cScore++;
+        compScore.textContent = `Computer: ${cScore}`;
+        alert("You lose! Paper beats Rock");
     } else if (humanChoice == "rock" && computerChoice == "scissors") {
-        humanScore++;
-        return console.log("You win! Rock beats Scissors");
+        hScore++;
+        humanScore.textContent = `Human: ${hScore}`;
+        alert("You win! Rock beats Scissors");
     } else if (humanChoice == "paper" && computerChoice == "scissors") {
-        computerScore++;
-        return console.log("You lose! Scissors beats Paper");
+        cScore++;
+        compScore.textContent = `Computer: ${cScore}`;
+        alert("You lose! Scissors beats Paper");
     } else if (humanChoice == "paper" && computerChoice == "rock") {
-        humanScore++;
-        return console.log("You win! Paper beats Rock");
+        hScore++;
+        humanScore.textContent = `Human: ${hScore}`;
+        alert("You win! Paper beats Rock");
     } else if (humanChoice == "scissors" && computerChoice == "rock") {
-        computerScore++;
-        return console.log("You lose! Rock beats Scissors");
+        cScore++;
+        compScore.textContent = `Computer: ${cScore}`;
+        alert("You lose! Rock beats Scissors");
     } else if (humanChoice == "scissors" && computerChoice == "paper") {
-        humanScore++;
-        return console.log("You win! Scissors beats Paper");
-    } else {
-        return console.log("Invalid answer!") // basic edge casing
+        hScore++;
+        humanScore.textContent = `Human: ${hScore}`;
+        alert("You win! Scissors beats Paper");
     }
 }

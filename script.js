@@ -1,6 +1,12 @@
-let btnRock = document.querySelector("#playRock");
-let btnPaper = document.querySelector("#playPaper");
-let btnScissors = document.querySelector("#playScissors");
+// Buttons
+const btnRock = document.querySelector("#playRock");
+const btnPaper = document.querySelector("#playPaper");
+const btnScissors = document.querySelector("#playScissors");
+const btnReset = document.querySelector("#reset");
+
+// Score display
+const humanScore = document.querySelector("#humanScore");
+const compScore = document.querySelector("#compScore");
 
 // Global Variable Scope for Scores
 let hScore = 0;
@@ -9,6 +15,13 @@ let cScore = 0;
 btnRock.addEventListener('click', () => playRound("rock", getComputerChoice()));
 btnPaper.addEventListener('click', () => playRound("paper", getComputerChoice()));
 btnScissors.addEventListener('click', () => playRound("scissors", getComputerChoice()));
+btnReset.addEventListener('click', () => {
+    hScore = 0, 
+    cScore = 0,
+    compScore.textContent = `Computer: ${cScore}`;
+    humanScore.textContent = `Human: ${hScore}`;
+    alert("Game Reset!");
+});
 
 // Computer Answer Randomizer 
 function getComputerChoice() {
@@ -25,8 +38,11 @@ function getComputerChoice() {
 
 // Single Round
 function playRound(humanChoice, computerChoice) {
-    const humanScore = document.querySelector("#humanScore");
-    const compScore = document.querySelector("#compScore");
+    const isGameOver = hScore >= 5 || cScore >= 5;
+
+    if (isGameOver == true){
+        return alert("Game is Over!");
+    }
 
     if (humanChoice === computerChoice) {
         alert("Both " + humanChoice + ", Tie!");

@@ -1,3 +1,12 @@
+let btnRock = document.getElementById("playRock");
+let btnPaper = document.getElementById("playPaper");
+let btnScissors = document.getElementById("playScissors");
+
+btnRock.addEventListener('click', () => playRound("rock", getComputerChoice()));
+btnPaper.addEventListener('click', () => playRound("paper", getComputerChoice()));
+btnScissors.addEventListener('click', () => playRound("scissors", getComputerChoice()));
+
+
 // Global Variable Scope for Scores (Did not follow the instructions, as this makes more sense for me)
 let humanScore = 0;
 let computerScore = 0;
@@ -15,11 +24,11 @@ function getComputerChoice() {
     }
 }
 
-// Human Prompted Answer
-function getHumanChoice() {
-    let humanChoice = prompt("Choose between Rock, Paper and Scissors:");
-    return humanChoice.toLowerCase();
-}
+// // Human Prompted Answer
+// function getHumanChoice(choice) {
+//     let humanChoice = prompt("Choose between Rock, Paper and Scissors:");
+//     return humanChoice.toLowerCase();
+// }
 
 // Single Round
 function playRound(humanChoice, computerChoice) {
@@ -48,6 +57,7 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
+/*
 // Game of 5 Rounds
 function playGame() {
     let humanChoice;
@@ -66,3 +76,4 @@ function playGame() {
 }
 
 playGame();
+*/
